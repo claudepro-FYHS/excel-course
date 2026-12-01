@@ -31,12 +31,9 @@ function render(d) {
       <a class="btn o" href="pdf/ch${c.n}.pdf" download>学生 PDF</a>
       
     </div>
-    <details><summary>选择题答案（10 题）</summary>
+    <details><summary>本章选择题答案（10 题，也用于练习专区）</summary>
       <div class="key">${c.mcq.map((q,i)=>`<span>${i+1}. <b>${q.a}</b></span>`).join('')}</div>
       ${c.mcq.map((q,i)=>`<div class="sa"><b>${i+1}. ${esc(q.q)}</b>答案：（${q.a}）${esc(q.opt)}　— ${esc(q.e)}</div>`).join('')}
-    </details>
-    <details><summary>问答题参考答案（5 题）</summary>
-      ${c.sa.map((q,i)=>`<div class="sa"><b>${i+1}. ${esc(q.q)}</b>${esc(q.a)}</div>`).join('')}
     </details>
     ${c.notes.length ? `<details><summary>教学提示</summary><ul>${c.notes.map(x=>`<li><b>${esc(x.t)}</b>：${esc(x.note)}</li>`).join('')}</ul></details>` : ''}
   </div>`).join('');
@@ -50,10 +47,10 @@ function render(d) {
   <p id="msg" role="status" style="color:var(--g2);min-height:1.5em"></p>
   <div class="tch">${cards}</div>
   <div class="panel"><h2>🏅 练习专区的分数在哪里？</h2>
-  <p>练习专区的分数、徽章和学生的问答题答案都记录在你的 Google Sheet「Excel 练习专区」：</p>
+  <p>练习专区的分数、徽章和学生每一题的作答都记录在你的 Google Sheet「Excel 练习专区」：</p>
   <ul><li><b>成绩汇总</b>：每位学生 5 份练习的最高分、平均分、铜/银/金徽章数和徽章加分。</li>
-  <li><b>问答题批改</b>：学生答案、系统自动给分；在黄色的“老师改分”栏填入分数即可覆盖自动分。</li>
-  <li><b>题库与答案</b>：全部题目、正确答案、参考答案与关键字。</li>
+  <li><b>填充题记录</b>：学生每一格的选择、自动给分与正确答案；如需调整，在黄色的“老师改分”栏填入分数即可。</li>
+  <li><b>题库与答案</b>：全部选择题与填充题的题目、选项和正确答案。</li>
   <li>Sheet 菜单「练习专区 → 同步成绩到 Classroom」可把平均分和徽章加分写入各班 Classroom。</li></ul></div>
   <div class="panel"><h2>如何更换或加入自己的教学视频？</h2>
   <ol><li>把自己录制的视频上传到 YouTube（可设为“不公开 Unlisted”）。</li>
