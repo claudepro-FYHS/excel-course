@@ -49,6 +49,12 @@ function render(d) {
   </div>
   <p id="msg" role="status" style="color:var(--g2);min-height:1.5em"></p>
   <div class="tch">${cards}</div>
+  <div class="panel"><h2>🏅 练习专区的分数在哪里？</h2>
+  <p>练习专区的分数、徽章和学生的问答题答案都记录在你的 Google Sheet「Excel 练习专区」：</p>
+  <ul><li><b>成绩汇总</b>：每位学生 5 份练习的最高分、平均分、铜/银/金徽章数和徽章加分。</li>
+  <li><b>问答题批改</b>：学生答案、系统自动给分；在黄色的“老师改分”栏填入分数即可覆盖自动分。</li>
+  <li><b>题库与答案</b>：全部题目、正确答案、参考答案与关键字。</li>
+  <li>Sheet 菜单「练习专区 → 同步成绩到 Classroom」可把平均分和徽章加分写入各班 Classroom。</li></ul></div>
   <div class="panel"><h2>如何更换或加入自己的教学视频？</h2>
   <ol><li>把自己录制的视频上传到 YouTube（可设为“不公开 Unlisted”）。</li>
   <li>复制视频网址中 <code>v=</code> 后面的 11 位代码，例如 <code>wg3R5LdQ56k</code>。</li>
