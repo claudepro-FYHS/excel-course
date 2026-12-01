@@ -7,6 +7,35 @@ const store = {
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 
+/* ---------- mobile chapter navigator ---------- */
+const toc = $('.toc');
+if (toc) {
+  const links = [...toc.querySelectorAll('a')];
+  const btn = document.createElement('button');
+  btn.className = 'mnav-btn'; btn.type = 'button'; btn.textContent = '☰ 本章目录';
+  btn.setAttribute('aria-haspopup', 'dialog');
+  const top = document.createElement('button');
+  top.className = 'mnav-top'; top.type = 'button'; top.textContent = '↑'; top.setAttribute('aria-label', '回到顶部'); top.hidden = true;
+  const nav = document.createElement('div');
+  nav.className = 'mnav'; nav.setAttribute('role', 'dialog'); nav.setAttribute('aria-label', '本章目录');
+  nav.innerHTML = '<div class="sheet2"><div class="hd"><b>本章目录</b><button type="button" aria-label="关闭">✕</button></div>' +
+    links.map(a => `<a href="${a.getAttribute('href')}" class="${a.className}">${a.innerHTML}</a>`).join('') + '</div>';
+  document.body.append(btn, top, nav);
+  const close = () => { nav.classList.remove('open'); btn.focus(); };
+  btn.addEventListener('click', () => {
+    // highlight the section currently on screen
+    let cur = null;
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t && t.getBoundingClientRect().top < 120) cur = a.getAttribute('href'); });
+    nav.querySelectorAll('a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === cur));
+    nav.classList.add('open');
+    const c = nav.querySelector('a.cur'); if (c) c.scrollIntoView({block: 'center'});
+  });
+  nav.addEventListener('click', e => { if (e.target === nav || e.target.closest('.hd button')) close(); else if (e.target.closest('a')) nav.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) close(); });
+  top.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+  addEventListener('scroll', () => { top.hidden = scrollY < 600; }, {passive: true});
+}
+
 /* ---------- video ---------- */
 const vbox = $('#vbox');
 if (vbox && window.VIDEOS) {
