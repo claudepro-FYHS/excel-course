@@ -29,6 +29,12 @@ if (vbox && window.VIDEOS) {
   vbox.innerHTML = h || '<p>老师尚未加入视频。</p>';
 }
 
+/* ---------- graded homework (Google Forms) ---------- */
+const hw = $('#hw');
+if (hw && window.FORMS && window.FORMS[window.CH]) {
+  hw.innerHTML = `<div class="tip" style="margin-top:0"><b>📝 计分作业（Google Forms）</b><br>本章作业以 100 分计算（选择题 10 题 × 5 分 + 问答题 5 题 × 10 分）。请用学校帐号（@foonyew.edu.my）登入作答，每人只能提交一次。<div class="btns" style="margin-top:10px"><a class="btn" href="${esc(window.FORMS[window.CH])}" target="_blank" rel="noopener">开始计分作业 →</a></div></div><p style="color:var(--mut)">下面是同样题目的<b>自我练习</b>（不计分），可以先练习再去作答。</p>`;
+}
+
 /* ---------- quiz ---------- */
 const qbox = $('#qbox');
 if (qbox && window.QUIZ) {
