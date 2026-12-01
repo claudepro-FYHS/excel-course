@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch8 常用函数 · Excel 基础与应用</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><span class="x">X</span>Excel 基础与应用</a><nav class="nav"><a href="index.html" class="">首页</a><a href="index.html#chapters" class="on">课程章节</a><a href="downloads.html" class="">讲义下载</a><a href="teacher.html" class=" t">老师专区</a></nav></div></header>
+<div class="tabs"><div class="in"><a href="ch1.html" class="">Ch1 认识 Microsoft Excel</a><a href="ch2.html" class="">Ch2 单元格基础</a><a href="ch3.html" class="">Ch3 行与列</a><a href="ch4.html" class="">Ch4 工作表标签</a><a href="ch5.html" class="">Ch5 Excel 公式</a><a href="ch6.html" class="">Ch6 插入图表</a><a href="ch7.html" class="">Ch7 页首页尾与页面设置</a><a href="ch8.html" class="on">Ch8 常用函数</a></div></div>
+<section class="chhead" style="--c:#AD1457"><div class="in">
+<div class="k">CHAPTER 8</div><h1>常用函数</h1><div class="en">Function</div>
+<div class="btns"><a class="btn" href="pdf/ch8.pdf" download>⬇ 下载 PDF 讲义</a><a class="btn o" href="#video">▶ 看视频</a><a class="btn o" href="#quiz">✎ 做练习</a></div>
+</div></section>
+<div class="layout" style="--c:#AD1457"><nav class="toc"><b>本章目录</b><a href="#s1">8.1 什么是函数（Function）？</a><a href="#s2">8.2 如何建立函数</a><a href="#s3">8.3 本章练习数据</a><a href="#s4">8.4 SUM：求总和</a><a href="#s5">8.5 AVERAGE：求平均数</a><a href="#s6">8.6 MAX 与 MIN：最大值与最小值</a><a href="#s7">8.7 LARGE 与 SMALL：第 k 大 / 第 k 小</a><a href="#s8">8.8 ROUND、ROUNDUP、ROUNDDOWN：进位与舍去</a><a href="#s9">8.9 RANK：排名</a><a href="#s10">8.10 IF：条件判断</a><a href="#s11">8.11 多重 IF（Nested IF）</a><a href="#s12">8.12 IF + AND：所有条件都成立</a><a href="#s13">8.13 IF + OR：任一条件成立</a><a href="#s14">8.14 COUNTIF：按条件计数</a><a href="#s15">8.15 VLOOKUP：查表</a><a href="#s16">8.16 条件格式（Conditional Formatting）</a><a href="#s17">8.17 删除条件格式规则</a><a href="#s18">8.18 函数总整理</a><a class="big" href="#video">▶ 视频教学</a><a class="big" href="#quiz">✎ 课后练习</a><a class="big" href="#summary">★ 本章小结</a></nav>
+<main class="main">
+<div class="goals"><h2>🎯 学习目标</h2><ol><li>使用五种方法插入函数</li><li>运用 SUM、AVERAGE、MAX、MIN、LARGE、SMALL</li><li>运用 ROUND 系列与 RANK</li><li>运用 IF、AND、OR、COUNTIF、VLOOKUP 与条件格式</li></ol></div>
+<article class="doc"><h2 id="s1">8.1 什么是函数（Function）？</h2>
+<p>函数是 Excel <b>内置的计算公式</b>，用来快速、准确地处理数据。例如要计算 100 个数字的总和，用公式要写 <code>=A1+A2+…+A100</code>，用函数只要写 <code>=SUM(A1:A100)</code>。</p>
+<h3>函数的结构</h3>
+<div class="formula"><span class="f-eq">=</span><span class="f-name">SUM</span><span class="f-par">(</span><span class="f-arg">A2:B2</span><span class="f-par">)</span></div>
+<div class="tblw"><table class="tbl">
+<tr><th>部分</th><th>说明</th></tr>
+<tr><td><code>=</code></td><td>所有公式和函数都以等号开头</td></tr>
+<tr><td>函数名称</td><td>如 SUM、AVERAGE、IF（大小写皆可）</td></tr>
+<tr><td><code>( )</code></td><td>括号，把参数包起来，左右括号数量必须相同</td></tr>
+<tr><td>参数（Arguments）</td><td>函数需要的资料，可以是数字、单元格、范围、文字或条件；多个参数用逗号 <code>,</code> 分隔</td></tr>
+</table></div>
+<div class="warn">函数中的<b>文字</b>必须加上英文双引号，例如 <code>"Pass"</code>；数字和单元格地址则不需要。</div>
+
+<h2 id="s2">8.2 如何建立函数</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>方法</th><th>位置</th></tr>
+<tr><td>方法 1</td><td>Home → Editing → <b>AutoSum Σ</b>（点旁边的 ▼ 可选 Average、Count Numbers、Max、Min）</td></tr>
+<tr><td>方法 2</td><td>Formulas → <b>Insert Function</b></td></tr>
+<tr><td>方法 3</td><td>Formulas → <b>AutoSum</b></td></tr>
+<tr><td>方法 4</td><td>编辑栏左边的 <b><i>fx</i></b>（Insert Function 按钮），或按 <kbd>Shift</kbd> + <kbd>F3</kbd></td></tr>
+<tr><td>方法 5</td><td>在单元格中<b>自行输入</b>，如 <code>=SUM(A2:B2)</code></td></tr>
+</table></div>
+<div class="figrow"><figure><img src="img/ch8/image2.png" alt="AutoSum" loading="lazy"><figcaption>AutoSum</figcaption></figure><figure><img src="img/ch8/image3.png" alt="Insert Function" loading="lazy"><figcaption>Insert Function</figcaption></figure></div>
+<h3>使用 Insert Function 对话框的通用步骤</h3>
+<ol class="steps">
+<li>选取要放结果的单元格。</li>
+<li>点 <i>fx</i>（Insert Function），出现对话框。</li>
+<li>在 <b>Search for a function</b> 输入函数名称（如 Sum），<b>Or select a category</b> 选 <b>All</b>，按 <b>Go</b>。</li>
+<li>在 <b>Select a function</b> 中选到该函数，按 <b>OK</b>。</li>
+<li>出现 <b>Function Arguments（函数参数）</b>对话框，输入或用鼠标选取参数。</li>
+<li>按 <b>OK</b>，函数插入单元格，结果显示在单元格中，函数显示在编辑栏。</li>
+</ol>
+<div class="figrow"><figure><img src="img/ch8/image4.png" alt="Insert Function 对话框" loading="lazy"><figcaption>Insert Function 对话框</figcaption></figure><figure><img src="img/ch8/image5.png" alt="函数类别（Category）" loading="lazy"><figcaption>函数类别（Category）</figcaption></figure></div>
+<div class="tip">自行输入时，打出 <code>=SU</code> 后 Excel 会列出相关函数，按 <kbd>Tab</kbd> 即可自动补上函数名称和左括号。</div>
+
+<h2 id="s3">8.3 本章练习数据</h2>
+<p>8.4 – 8.9 节使用数据 A（数字），8.10 – 8.16 节使用数据 B（学生成绩）。</p>
+<p><b>数据 A：</b></p>
+<div class="xlw"><table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="">Number 1</td><td class="">Number 2</td><td class="">Sum</td><td class="">Average</td></tr><tr><th>2</th><td class="num">22</td><td class="num">10</td><td class=""></td><td class=""></td></tr><tr><th>3</th><td class="num">33</td><td class="num">20</td><td class=""></td><td class=""></td></tr><tr><th>4</th><td class="num">44</td><td class="num">30</td><td class=""></td><td class=""></td></tr><tr><th>5</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>6</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>7</th><td class="">Maximum</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>8</th><td class="">Minimum</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>9</th><td class="">2nd Large</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>10</th><td class="">2nd Small</td><td class=""></td><td class=""></td><td class=""></td></tr></table></div>
+<p><b>数据 B：</b></p>
+<div class="xlw"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="">Student</td><td class="">Scores</td></tr><tr><th>2</th><td class="">Alvin</td><td class="num">88</td></tr><tr><th>3</th><td class="">Bosco</td><td class="num">75</td></tr><tr><th>4</th><td class="">Carrie</td><td class="num">90</td></tr><tr><th>5</th><td class="">Dino</td><td class="num">50</td></tr><tr><th>6</th><td class="">Elfin</td><td class="num">76</td></tr><tr><th>7</th><td class="">Frank</td><td class="num">55</td></tr><tr><th>8</th><td class="">Grace</td><td class="num">65</td></tr><tr><th>9</th><td class="">Henry</td><td class="num">95</td></tr><tr><th>10</th><td class="">Ivan</td><td class="num">60</td></tr></table></div>
+
+<h2 id="s4">8.4 SUM：求总和</h2>
+<p>计算数值的<b>总和</b>。</p>
+<div class="syntax">=SUM(number1, [number2], …)</div>
+<p>最多可输入 255 个参数。<code>[ ]</code> 方括号表示可省略的参数。</p>
+<ol class="steps">
+<li>选取 <b>C2</b>，点 <i>fx</i>，搜索 <b>Sum</b>，按 OK。</li>
+<li>在 Number1 用鼠标拖拉 <b>A2:B2</b>。</li>
+<li>按 OK，C2 显示 <b>32</b>。再把 C2 往下填充到 C4（53、74）。</li>
+</ol>
+<figure><img src="img/ch8/image11.png" alt="SUM 的 Function Arguments 对话框" style="width:75%" loading="lazy"><figcaption>SUM 的 Function Arguments 对话框</figcaption></figure>
+<div class="tblw"><table class="tbl">
+<tr><th>用法</th><th>写法</th></tr>
+<tr><td>单元格范围求和</td><td><code>=SUM(A2:B2)</code></td></tr>
+<tr><td>多个不连续范围</td><td><code>=SUM(A2:B2, E2:F2)</code></td></tr>
+<tr><td>个别单元格</td><td><code>=SUM(A2, A4, A6)</code></td></tr>
+<tr><td>数字与单元格混合</td><td><code>=SUM(A2:B2, 10)</code> → 32 + 10 = 42</td></tr>
+<tr><td>整列</td><td><code>=SUM(A:A)</code></td></tr>
+</table></div>
+<div class="tip">快捷键：选取数字下方的空白单元格，按 <kbd>Alt</kbd> + <kbd>=</kbd>，Excel 会自动插入 SUM 并选好范围。</div>
+
+<h2 id="s5">8.5 AVERAGE：求平均数</h2>
+<p>计算数值的<b>平均数</b>（总和 ÷ 个数）。</p>
+<div class="syntax">=AVERAGE(number1, [number2], …)</div>
+<ul>
+<li>参数中的<b>文字、逻辑值（TRUE/FALSE）或空白单元格</b>会被<b>忽略</b>。</li>
+<li>但数值为 <b>0</b> 的单元格<b>会</b>被计算在内。</li>
+</ul>
+<p>例：选取 D2，输入 <code>=AVERAGE(A2:B2)</code> → (22+10)÷2 = <b>16</b>；往下填充得 26.5、37。</p>
+<figure><img src="img/ch8/image15.png" alt="AVERAGE 的 Function Arguments 对话框" style="width:75%" loading="lazy"><figcaption>AVERAGE 的 Function Arguments 对话框</figcaption></figure>
+<div class="note"><b>空白 vs 0 的分别：</b>A1=10, A2=0, A3=20 → <code>=AVERAGE(A1:A3)</code> = 10（30÷3）。若 A2 是空白 → 结果 15（30÷2）。所以缺考要留空还是填 0，会影响平均分！</div>
+
+<h2 id="s6">8.6 MAX 与 MIN：最大值与最小值</h2>
+<div class="syntax">=MAX(number1, [number2], …)　　=MIN(number1, [number2], …)</div>
+<ul>
+<li><b>MAX</b> 找出数据中的<b>最大</b>数值；<b>MIN</b> 找出<b>最小</b>数值。</li>
+<li>同样会忽略文字、逻辑值和空白单元格，但 0 会被计算。</li>
+</ul>
+<div class="tblw"><table class="tbl">
+<tr><th>单元格</th><th>函数</th><th>结果</th></tr>
+<tr><td>B7（Maximum）</td><td><code>=MAX(A2:A4)</code></td><td>44</td></tr>
+<tr><td>B8（Minimum）</td><td><code>=MIN(A2:A4)</code></td><td>22</td></tr>
+</table></div>
+<div class="figrow"><figure><img src="img/ch8/image19.png" alt="MAX(A2:A4)" loading="lazy"><figcaption>MAX(A2:A4)</figcaption></figure><figure><img src="img/ch8/image23.png" alt="MIN(A2:A4)" loading="lazy"><figcaption>MIN(A2:A4)</figcaption></figure></div>
+
+<h2 id="s7">8.7 LARGE 与 SMALL：第 k 大 / 第 k 小</h2>
+<div class="syntax">=LARGE(array, k)　　=SMALL(array, k)</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th></tr>
+<tr><td>array</td><td>要查找的数据范围</td></tr>
+<tr><td>k</td><td>第几大 / 第几小（必须是正整数）</td></tr>
+</table></div>
+<div class="tblw"><table class="tbl">
+<tr><th>单元格</th><th>函数</th><th>结果</th></tr>
+<tr><td>B9（2nd Large）</td><td><code>=LARGE(A2:A4, 2)</code></td><td>33</td></tr>
+<tr><td>B10（2nd Small）</td><td><code>=SMALL(A2:A4, 2)</code></td><td>33</td></tr>
+</table></div>
+<div class="figrow"><figure><img src="img/ch8/image27.png" alt="LARGE(A2:A4,2)" loading="lazy"><figcaption>LARGE(A2:A4,2)</figcaption></figure><figure><img src="img/ch8/image31.png" alt="SMALL(A2:A4,2)" loading="lazy"><figcaption>SMALL(A2:A4,2)</figcaption></figure></div>
+<div class="note"><code>=LARGE(A2:A4,1)</code> 等于 MAX；<code>=SMALL(A2:A4,1)</code> 等于 MIN。k 大于数据个数时会出现 <code>#NUM!</code>。</div>
+
+<h2 id="s8">8.8 ROUND、ROUNDUP、ROUNDDOWN：进位与舍去</h2>
+<div class="syntax">=ROUND(number, num_digits)</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th></tr>
+<tr><td>number</td><td>要处理的数值</td></tr>
+<tr><td>num_digits</td><td>要保留的位数</td></tr>
+</table></div>
+<h3>num_digits 位数对照</h3>
+<div class="tblw"><table class="tbl center">
+<tr><th>千</th><th>百</th><th>十</th><th>个</th><th>.</th><th>小数 1</th><th>小数 2</th><th>小数 3</th></tr>
+<tr><td>−3</td><td>−2</td><td>−1</td><td>0</td><td></td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>到千位</td><td>到百位</td><td>到十位</td><td>到整数</td><td></td><td>1 位小数</td><td>2 位小数</td><td>3 位小数</td></tr>
+</table></div>
+<h3>三个函数的分别</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>函数</th><th>规则</th><th>=?(3.456, 2)</th><th>=?(20.125, 1)</th><th>=?(20.125, 0)</th><th>=?(20.125, −1)</th></tr>
+<tr><td><b>ROUND</b></td><td>四舍五入</td><td>3.46</td><td>20.1</td><td>20</td><td>20</td></tr>
+<tr><td><b>ROUNDUP</b></td><td>无条件进位（只进不舍）</td><td>3.46</td><td>20.2</td><td>21</td><td>30</td></tr>
+<tr><td><b>ROUNDDOWN</b></td><td>无条件舍去（只舍不进）</td><td>3.45</td><td>20.1</td><td>20</td><td>20</td></tr>
+</table></div>
+<h3>更多例子</h3>
+<ul>
+<li><code>=ROUND(10.44, 1)</code> → 10.4　　<code>=ROUND(10.45, 1)</code> → 10.5　　<code>=ROUND(1234, -2)</code> → 1200</li>
+<li><code>=ROUNDUP(20.125, 2)</code> → 20.13　　<code>=ROUNDUP(3.444, 2)</code> → 3.45</li>
+<li><code>=ROUNDDOWN(20.125, 2)</code> → 20.12　　<code>=ROUNDDOWN(3.555, 2)</code> → 3.55</li>
+</ul>
+<div class="figrow"><figure><img src="img/ch8/image35.png" alt="ROUND(A1,2)" loading="lazy"><figcaption>ROUND(A1,2)</figcaption></figure><figure><img src="img/ch8/image41.png" alt="ROUNDUP(A1,2)" loading="lazy"><figcaption>ROUNDUP(A1,2)</figcaption></figure></div>
+<div class="note"><b>ROUND 函数 vs 减少小数位（Decrease Decimal）按钮：</b>按钮只改变“显示”，真实数值不变；ROUND 函数会<b>真正改变</b>数值。计算金额时请使用 ROUND。</div>
+
+<h2 id="s9">8.9 RANK：排名</h2>
+<p>求某个数字在一组数字中的<b>排位 / 名次</b>。</p>
+<div class="syntax">=RANK(number, ref, [order])</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th></tr>
+<tr><td>number</td><td>要排名的数字（如 B2）</td></tr>
+<tr><td>ref</td><td>参与排名的<b>所有</b>数据，必须用<b>绝对参照</b>锁定（按 F4），如 <code>$B$2:$B$10</code></td></tr>
+<tr><td>order</td><td><b>0 或省略</b> = 降序（分数最高的是第 1 名）<br><b>1（任何非 0 数字）</b> = 升序（数字最小的是第 1 名，如比赛用时）</td></tr>
+</table></div>
+<p>例：在 C2 输入 <code>=RANK(B2, $B$2:$B$10, 0)</code>，再往下填充：</p>
+<div class="xlw"><table class="xl"><caption><b>fx</b>=RANK(B2,$B$2:$B$10,0)</caption><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td class="">Student</td><td class="">Scores</td><td class="">Rank</td></tr><tr><th>2</th><td class="">Alvin</td><td class="num">88</td><td class="num">3</td></tr><tr><th>3</th><td class="">Bosco</td><td class="num">75</td><td class="num">5</td></tr><tr><th>4</th><td class="">Carrie</td><td class="num">90</td><td class="num">2</td></tr><tr><th>5</th><td class="">Dino</td><td class="num">50</td><td class="num">9</td></tr><tr><th>6</th><td class="">Elfin</td><td class="num">76</td><td class="num">4</td></tr><tr><th>7</th><td class="">Frank</td><td class="num">55</td><td class="num">8</td></tr><tr><th>8</th><td class="">Grace</td><td class="num">65</td><td class="num">6</td></tr><tr><th>9</th><td class="">Henry</td><td class="num">95</td><td class="num">1</td></tr><tr><th>10</th><td class="">Ivan</td><td class="num">60</td><td class="num">7</td></tr></table></div>
+<figure><img src="img/ch8/image49.png" alt="RANK 的 Function Arguments 对话框" style="width:80%" loading="lazy"><figcaption>RANK 的 Function Arguments 对话框</figcaption></figure>
+<div class="warn">ref <b>忘记加 $</b>，往下复制后排名范围会跟着下移，结果就会出错！</div>
+<div class="note">新版 Excel 也有 <code>RANK.EQ</code>（与 RANK 相同）和 <code>RANK.AVG</code>（同分时取平均名次）。两个相同分数会得到相同名次，下一个名次会被跳过（如 1、2、2、4）。</div>
+
+<h2 id="s10">8.10 IF：条件判断</h2>
+<p>判断是否满足某个条件，<b>满足</b>时返回一个结果，<b>不满足</b>时返回另一个结果。</p>
+<div class="syntax">=IF(logical_test, value_if_true, value_if_false)</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th></tr>
+<tr><td>logical_test</td><td>条件，如 <code>B2&gt;=60</code></td></tr>
+<tr><td>value_if_true</td><td>条件成立（TRUE）时返回的值</td></tr>
+<tr><td>value_if_false</td><td>条件不成立（FALSE）时返回的值</td></tr>
+</table></div>
+<h3>比较运算符</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>符号</th><th>意思</th><th>符号</th><th>意思</th></tr>
+<tr><td><code>=</code></td><td>等于</td><td><code>&lt;&gt;</code></td><td>不等于</td></tr>
+<tr><td><code>&gt;</code></td><td>大于</td><td><code>&lt;</code></td><td>小于</td></tr>
+<tr><td><code>&gt;=</code></td><td>大于或等于</td><td><code>&lt;=</code></td><td>小于或等于</td></tr>
+</table></div>
+<p><b>题目：</b>分数达 60 分或以上为 Pass，否则为 Fail。</p>
+<ol class="steps">
+<li>选取 D2，点 <i>fx</i>，搜索 <b>If</b>，按 OK。</li>
+<li>Logical_test：点选 B2，再输入 <code>&gt;=60</code>。</li>
+<li>Value_if_true：输入 <code>Pass</code>（对话框会自动加上双引号）。</li>
+<li>Value_if_false：输入 <code>Fail</code>。</li>
+<li>按 OK，再往下填充。</li>
+</ol>
+<div class="syntax">=IF(B2&gt;=60, "Pass", "Fail")</div>
+<figure><img src="img/ch8/image53.png" alt="IF 的 Function Arguments 对话框" style="width:80%" loading="lazy"><figcaption>IF 的 Function Arguments 对话框</figcaption></figure>
+
+<h2 id="s11">8.11 多重 IF（Nested IF）</h2>
+<p>在一个公式中放入多个 IF，用来判断<b>三种或以上</b>的情况。</p>
+<p><b>题目：</b>Score ≥ 80 得 A；≥ 60 得 B；≥ 40 得 C；否则得 D。</p>
+<div class="syntax">=IF(B2&gt;=80, "A", IF(B2&gt;=60, "B", IF(B2&gt;=40, "C", "D")))</div>
+<h3>判断流程</h3>
+<div class="flow"><span>B2≥80?</span><i>是→ A</i><span>否→ B2≥60?</span><i>是→ B</i><span>否→ B2≥40?</span><i>是→ C</i><span>否→ D</span></div>
+<h3>用 Insert Function 建立的步骤</h3>
+<ol class="steps">
+<li>选取 E2，插入 IF 函数。</li>
+<li>Logical_test：<code>B2&gt;=80</code>；Value_if_true：<code>A</code>。</li>
+<li>光标停在 Value_if_false，点<b>名称框（Name Box）</b>的下拉选单，再选一次 <b>IF</b>，进入第二个 IF。</li>
+<li>Logical_test：<code>B2&gt;=60</code>；Value_if_true：<code>B</code>；Value_if_false 再从名称框选 IF。</li>
+<li>第三个 IF：Logical_test：<code>B2&gt;=40</code>；Value_if_true：<code>C</code>；Value_if_false：<code>D</code>。</li>
+<li>按 OK，再往下填充。</li>
+</ol>
+<figure><img src="img/ch8/image58.png" alt="从名称框选取第二个 IF" style="width:20%" loading="lazy"><figcaption>从名称框选取第二个 IF</figcaption></figure>
+<div class="warn"><b>常见错误：</b>① 条件顺序要由<b>大到小</b>检查（先 ≥80 再 ≥60），倒过来写会让 90 分也变成 C；② 最后的 <code>"D"</code> 也要加双引号；③ 有几个 IF，最后就要有几个右括号 <code>)</code>。</div>
+<div class="tip">Excel 2019 / Microsoft 365 有 <code>IFS</code> 函数，可写成：<code>=IFS(B2&gt;=80,"A", B2&gt;=60,"B", B2&gt;=40,"C", TRUE,"D")</code>。</div>
+
+<h2 id="s12">8.12 IF + AND：所有条件都成立</h2>
+<p>👉 <b>AND</b> = 所有条件<b>都</b>必须为 TRUE，结果才是 TRUE。</p>
+<div class="syntax">=IF(AND(条件1, 条件2), 值1, 值2)</div>
+<p><b>题目：</b>分数 90 分或以上，<b>同时</b> Grade 为 A，可获得 Bonus，否则为 Nil。</p>
+<div class="syntax">=IF(AND(B2&gt;=90, E2="A"), "Bonus", "Nil")</div>
+<ol class="steps">
+<li>选取 F2，插入 IF 函数。</li>
+<li>光标在 Logical_test，从名称框选 <b>AND</b>（若不在清单中，选 More Functions… 搜索）。</li>
+<li>AND 的 Logical1：<code>B2&gt;=90</code>；Logical2：<code>E2="A"</code>。</li>
+<li>点编辑栏中的 <b>IF</b> 字样，回到 IF 对话框。</li>
+<li>Value_if_true：<code>Bonus</code>；Value_if_false：<code>Nil</code>。按 OK。</li>
+</ol>
+<figure><img src="img/ch8/image62.png" alt="AND 的 Function Arguments 对话框" style="width:80%" loading="lazy"><figcaption>AND 的 Function Arguments 对话框</figcaption></figure>
+
+<h2 id="s13">8.13 IF + OR：任一条件成立</h2>
+<p>👉 <b>OR</b> = 只要<b>其中一个</b>条件为 TRUE，结果就是 TRUE。</p>
+<p><b>题目：</b>分数 90 分或以上，<b>或者</b> Grade 为 A，可获得证书（Certificates = Yes），否则为 Nil。</p>
+<div class="syntax">=IF(OR(B2&gt;=90, E2="A"), "Yes", "Nil")</div>
+<figure><img src="img/ch8/image69.png" alt="OR 的 Function Arguments 对话框" style="width:80%" loading="lazy"><figcaption>OR 的 Function Arguments 对话框</figcaption></figure>
+<h3>完整结果对照</h3>
+<div class="xlw"><table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>1</th><td class="">Student</td><td class="">Scores</td><td class="">Rank</td><td class="">Pass/Fail</td><td class="">Grade</td><td class="">Bonus</td><td class="">Certificates</td></tr><tr><th>2</th><td class="">Alvin</td><td class="num">88</td><td class="num">3</td><td class="">Pass</td><td class="">A</td><td class="">Nil</td><td class="">Yes</td></tr><tr><th>3</th><td class="">Bosco</td><td class="num">75</td><td class="num">5</td><td class="">Pass</td><td class="">B</td><td class="">Nil</td><td class="">Nil</td></tr><tr><th>4</th><td class="">Carrie</td><td class="num">90</td><td class="num">2</td><td class="">Pass</td><td class="">A</td><td class="">Bonus</td><td class="">Yes</td></tr><tr><th>5</th><td class="">Dino</td><td class="num">50</td><td class="num">9</td><td class="">Fail</td><td class="">C</td><td class="">Nil</td><td class="">Nil</td></tr><tr><th>6</th><td class="">Elfin</td><td class="num">76</td><td class="num">4</td><td class="">Pass</td><td class="">B</td><td class="">Nil</td><td class="">Nil</td></tr><tr><th>7</th><td class="">Frank</td><td class="num">55</td><td class="num">8</td><td class="">Fail</td><td class="">C</td><td class="">Nil</td><td class="">Nil</td></tr><tr><th>8</th><td class="">Grace</td><td class="num">65</td><td class="num">6</td><td class="">Pass</td><td class="">B</td><td class="">Nil</td><td class="">Nil</td></tr><tr><th>9</th><td class="">Henry</td><td class="num">95</td><td class="num">1</td><td class="">Pass</td><td class="">A</td><td class="">Bonus</td><td class="">Yes</td></tr><tr><th>10</th><td class="">Ivan</td><td class="num">60</td><td class="num">7</td><td class="">Pass</td><td class="">B</td><td class="">Nil</td><td class="">Nil</td></tr></table></div>
+<div class="tblw"><table class="tbl">
+<tr><th>条件1</th><th>条件2</th><th>AND 结果</th><th>OR 结果</th></tr>
+<tr><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr>
+<tr><td>TRUE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td></tr>
+<tr><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>TRUE</td></tr>
+<tr><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr>
+</table></div>
+<p>看 Alvin：88 分（不满 90），Grade 为 A → AND 不成立（Nil），OR 成立（Yes）。</p>
+
+<h2 id="s14">8.14 COUNTIF：按条件计数</h2>
+<p>计算指定范围内，<b>符合某个条件</b>的单元格数量。</p>
+<div class="syntax">=COUNTIF(range, criteria)</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th></tr>
+<tr><td>range</td><td>要检查的范围（建议按 F4 锁定）</td></tr>
+<tr><td>criteria</td><td>条件，文字或比较条件要加双引号</td></tr>
+</table></div>
+<p><b>题目：</b>计算 Grade A 的人数。</p>
+<div class="syntax">=COUNTIF($E$2:$E$10, "A")　→　3</div>
+<figure><img src="img/ch8/image77.png" alt="COUNTIF 的 Function Arguments 对话框" style="width:80%" loading="lazy"><figcaption>COUNTIF 的 Function Arguments 对话框</figcaption></figure>
+<h3>更多条件写法</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>目的</th><th>写法</th><th>结果</th></tr>
+<tr><td>及格人数</td><td><code>=COUNTIF(D2:D10, "Pass")</code></td><td>7</td></tr>
+<tr><td>60 分或以上的人数</td><td><code>=COUNTIF(B2:B10, "&gt;=60")</code></td><td>7</td></tr>
+<tr><td>低于 60 分的人数</td><td><code>=COUNTIF(B2:B10, "&lt;60")</code></td><td>2</td></tr>
+<tr><td>刚好 90 分</td><td><code>=COUNTIF(B2:B10, 90)</code></td><td>1</td></tr>
+<tr><td>条件放在单元格 H1 中</td><td><code>=COUNTIF(E2:E10, H1)</code></td><td>依 H1 而定</td></tr>
+</table></div>
+<div class="note">相关函数：<code>COUNT</code> 数“数字”的个数；<code>COUNTA</code> 数“非空白”单元格；<code>COUNTBLANK</code> 数空白单元格；<code>SUMIF</code> 按条件求和；<code>COUNTIFS</code> 可设定多个条件。</div>
+
+<h2 id="s15">8.15 VLOOKUP：查表</h2>
+<p>在表格的<b>第一列</b>查找指定的值，并返回同一行中<b>另一列</b>的对应值。👉 “用一个值去查表，找到对应结果”。</p>
+<div class="syntax">=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</div>
+<div class="tblw"><table class="tbl">
+<tr><th>参数</th><th>说明</th><th>本例</th></tr>
+<tr><td>lookup_value</td><td>要查找的值</td><td>B2（Alvin 的分数 88）</td></tr>
+<tr><td>table_array</td><td>查找的表格范围（第一列必须是要查找的值），按 F4 锁定</td><td><code>$G$13:$H$16</code></td></tr>
+<tr><td>col_index_num</td><td>要返回表格中第几列的数据</td><td>2（Comment 列）</td></tr>
+<tr><td>range_lookup</td><td><b>FALSE / 0</b> = 精确查找（找不到显示 #N/A）<br><b>TRUE / 1 / 省略</b> = 近似查找（找“小于或等于”查找值的最大值）</td><td>TRUE</td></tr>
+</table></div>
+<p><b>题目：</b>依分数给评语：0–59 Fail，60–74 Pass，75–89 Merit，90 以上 Distinction。先在 G12:H16 建立对照表：</p>
+<div class="xlw"><table class="xl"><tr><th></th><th>G</th><th>H</th></tr><tr><th>12</th><td class="">Score</td><td class="">Comment</td></tr><tr><th>13</th><td class="num">0</td><td class="">Fail</td></tr><tr><th>14</th><td class="num">60</td><td class="">Pass</td></tr><tr><th>15</th><td class="num">75</td><td class="">Merit</td></tr><tr><th>16</th><td class="num">90</td><td class="">Distinction</td></tr></table></div>
+<div class="syntax">=VLOOKUP(B2, $G$13:$H$16, 2, TRUE)</div>
+<div class="tblw"><table class="tbl">
+<tr><th>Student</th><th>Scores</th><th>查找过程</th><th>Comment</th></tr>
+<tr><td>Alvin</td><td>88</td><td>≤88 的最大值是 75</td><td>Merit</td></tr>
+<tr><td>Carrie</td><td>90</td><td>刚好找到 90</td><td>Distinction</td></tr>
+<tr><td>Dino</td><td>50</td><td>≤50 的最大值是 0</td><td>Fail</td></tr>
+<tr><td>Grace</td><td>65</td><td>≤65 的最大值是 60</td><td>Pass</td></tr>
+<tr><td>Ivan</td><td>60</td><td>刚好找到 60</td><td>Pass</td></tr>
+</table></div>
+<figure><img src="img/ch8/image81.png" alt="VLOOKUP 的 Function Arguments 对话框" style="width:85%" loading="lazy"><figcaption>VLOOKUP 的 Function Arguments 对话框</figcaption></figure>
+<div class="warn"><b>使用 VLOOKUP 的注意事项：</b><br>① 近似查找（TRUE）时，对照表第一列必须由<b>小到大</b>排序；<br>② table_array 一定要加 <b>$</b> 锁定；<br>③ 只需选取<b>数据部分</b>（G13:H16），标题行可以不选；<br>④ 查找姓名、编号等要“完全一样”的情况，请用 <b>FALSE</b>；<br>⑤ VLOOKUP 只能往<b>右边</b>找，查找值必须在表格的第一列。</div>
+<div class="tip">Microsoft 365 / Excel 2021 之后有更强的 <code>XLOOKUP</code>，可以往左右查找，例如 <code>=XLOOKUP(B2, G13:G16, H13:H16, , -1)</code>。</div>
+
+<h2 id="s16">8.16 条件格式（Conditional Formatting）</h2>
+<p>根据设定的条件，<b>自动</b>改变单元格的格式（颜色、字体、图标等）。数据改变时，格式也会自动更新。</p>
+<p>位置：<b>Home → Conditional Formatting</b></p>
+<figure><img src="img/ch8/image82.png" alt="Conditional Formatting 选单" style="width:45%" loading="lazy"><figcaption>Conditional Formatting 选单</figcaption></figure>
+<div class="tblw"><table class="tbl">
+<tr><th>Highlight Cells Rules（突出显示单元格规则）</th><th>Top/Bottom Rules（最前/最后规则）</th></tr>
+<tr><td>Greater Than（大于）</td><td>Top 10 Items（前 10 名）</td></tr>
+<tr><td>Less Than（小于）</td><td>Top 10%（前 10%）</td></tr>
+<tr><td>Between（介于）</td><td>Bottom 10 Items（后 10 名）</td></tr>
+<tr><td>Equal To（等于）</td><td>Bottom 10%（后 10%）</td></tr>
+<tr><td>Text that Contains（包含文字）</td><td>Above Average（高于平均）</td></tr>
+<tr><td>Duplicate Values（重复值）</td><td>Below Average（低于平均）</td></tr>
+</table></div>
+<h3>实例：把不及格（低于 60）的分数标成红色</h3>
+<ol class="steps">
+<li>选取分数范围 B2:B10。</li>
+<li>Home → Conditional Formatting → Highlight Cells Rules → <b>Less Than…</b></li>
+<li>左边输入 <code>60</code>，右边选择格式（如 Red Text 或 Light Red Fill with Dark Red Text）。</li>
+<li>按 OK，Dino（50）和 Frank（55）会变成红色。</li>
+</ol>
+<figure><img src="img/ch8/image83.png" alt="Less Than 对话框" style="width:55%" loading="lazy"><figcaption>Less Than 对话框</figcaption></figure>
+<h3>其他视觉效果</h3>
+<ul>
+<li><b>Data Bars（数据条）</b>：在单元格内画出长短不同的横条。</li>
+<li><b>Color Scales（色阶）</b>：用颜色深浅表示数值大小。</li>
+<li><b>Icon Sets（图标集）</b>：用箭头、红绿灯等图标表示高低。</li>
+</ul>
+
+<h2 id="s17">8.17 删除条件格式规则</h2>
+<p>把已套用在单元格上的条件格式删除，使单元格恢复原来的格式：</p>
+<ul>
+<li>Home → Conditional Formatting → <b>Clear Rules</b> → <b>Clear Rules from Selected Cells</b>（只清除选取范围）</li>
+<li>或 <b>Clear Rules from Entire Sheet</b>（清除整个工作表的条件格式）</li>
+<li>想修改或删除某一条规则：Conditional Formatting → <b>Manage Rules…</b></li>
+</ul>
+<figure><img src="img/ch8/image86.png" alt="Clear Rules 选项" style="width:50%" loading="lazy"><figcaption>Clear Rules 选项</figcaption></figure>
+
+<h2 id="s18">8.18 函数总整理</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>函数</th><th>用途</th><th>例子</th></tr>
+<tr><td>SUM</td><td>总和</td><td><code>=SUM(A2:B2)</code></td></tr>
+<tr><td>AVERAGE</td><td>平均</td><td><code>=AVERAGE(A2:B2)</code></td></tr>
+<tr><td>MAX / MIN</td><td>最大 / 最小</td><td><code>=MAX(A2:A4)</code></td></tr>
+<tr><td>LARGE / SMALL</td><td>第 k 大 / 第 k 小</td><td><code>=LARGE(A2:A4,2)</code></td></tr>
+<tr><td>ROUND / ROUNDUP / ROUNDDOWN</td><td>四舍五入 / 进位 / 舍去</td><td><code>=ROUND(A1,2)</code></td></tr>
+<tr><td>RANK</td><td>排名</td><td><code>=RANK(B2,$B$2:$B$10,0)</code></td></tr>
+<tr><td>IF</td><td>条件判断</td><td><code>=IF(B2&gt;=60,"Pass","Fail")</code></td></tr>
+<tr><td>AND / OR</td><td>多个条件</td><td><code>=IF(AND(B2&gt;=90,E2="A"),"Bonus","Nil")</code></td></tr>
+<tr><td>COUNTIF</td><td>按条件计数</td><td><code>=COUNTIF($E$2:$E$10,"A")</code></td></tr>
+<tr><td>VLOOKUP</td><td>查表</td><td><code>=VLOOKUP(B2,$G$13:$H$16,2,TRUE)</code></td></tr>
+</table></div>
+</article>
+<section class="panel" id="video"><h2>▶ 视频教学</h2><div id="vbox" data-ch="8"></div></section>
+<section class="panel" id="quiz"><h2>✎ 课后练习</h2>
+<p>第一部分：选择题（10 题），选好答案后按“提交批改”。第二部分：问答题（5 题），答案会暂存在本机浏览器，可复制交给老师。</p>
+<div id="qbox"></div></section>
+<section class="panel" id="summary"><h2>★ 本章小结</h2><ul class="sumlist"><li>函数结构：=函数名(参数1, 参数2…)</li><li>AVERAGE/MAX/MIN 忽略空白与文字，但计算 0</li><li>ROUND 四舍五入、ROUNDUP 进位、ROUNDDOWN 舍去</li><li>RANK、COUNTIF、VLOOKUP 的范围要用 $ 锁定</li><li>IF 判断，AND 全部成立，OR 任一成立；条件格式自动改变外观</li></ul></section>
+<div class="pn"><a href="ch7.html"><small>← 上一章</small>Ch7 页首页尾与页面设置</a><span></span></div>
+</main></div>
+<footer><div class="in">《Microsoft Excel 基础与应用》课程网站 · 讲义、视频与练习供课堂学习使用 · 外部 YouTube 视频版权归原作者所有</div></footer>
+<script>window.QUIZ={"mcq": [{"q": "=SUM(A2:B2, 10)，若 A2=22、B2=10，结果是？", "o": ["10", "42", "320", "32"], "a": 1, "e": "22 + 10 + 10 = 42。"}, {"q": "A1=10、A2 空白、A3=20，=AVERAGE(A1:A3) 的结果是？", "o": ["15", "30", "10", "#DIV/0!"], "a": 0, "e": "空白单元格会被忽略：(10+20)÷2 = 15。"}, {"q": "=LARGE(A2:A4, 2)，A2:A4 为 22、33、44，结果是？", "o": ["22", "2", "44", "33"], "a": 3, "e": "第 2 大的数是 33。"}, {"q": "=ROUNDUP(20.125, 0) 的结果是？", "o": ["20", "30", "21", "20.13"], "a": 2, "e": "ROUNDUP 无条件进位到整数，得 21。"}, {"q": "=ROUND(1234, -2) 的结果是？", "o": ["1234", "1200", "1000", "1230"], "a": 1, "e": "−2 表示四舍五入到百位：1200。"}, {"q": "RANK 函数的 ref 参数为什么要用绝对参照？", "o": ["让结果变成整数", "复制公式时排名范围才不会移动", "Excel 规定所有参数都要加 $", "让排名由小到大"], "a": 1, "e": "不锁定的话，往下复制时范围会下移，排名会出错。"}, {"q": "=IF(B2>=60, \"Pass\", \"Fail\")，B2 = 60 时结果是？", "o": ["TRUE", "#VALUE!", "Fail", "Pass"], "a": 3, "e": "60 >= 60 成立，返回 Pass。"}, {"q": "=IF(AND(B2>=90, E2=\"A\"), \"Bonus\", \"Nil\")，B2 = 88、E2 = A，结果是？", "o": ["TRUE", "A", "Nil", "Bonus"], "a": 2, "e": "AND 需全部成立；88 不满 90，所以返回 Nil。"}, {"q": "计算 E2:E10 中等于 A 的单元格数量，正确的函数是？", "o": ["=IF(E2:E10=\"A\")", "=SUMIF(E2:E10,\"A\")", "=COUNT(E2:E10,\"A\")", "=COUNTIF(E2:E10,\"A\")"], "a": 3, "e": "COUNTIF(range, criteria) 按条件计数。"}, {"q": "VLOOKUP 的 range_lookup 设为 FALSE 表示？", "o": ["精确查找", "由右往左查找", "忽略大小写", "近似查找"], "a": 0, "e": "FALSE / 0 是精确查找，找不到会出现 #N/A。"}], "sa": [{"q": "写出多重 IF 公式：B2 ≥ 80 得 A，≥ 60 得 B，≥ 40 得 C，否则得 D，并说明为什么条件要由大到小排列。"}, {"q": "比较 ROUND、ROUNDUP、ROUNDDOWN 三个函数，并以 3.456 保留 2 位小数为例写出结果。"}, {"q": "说明 IF + AND 与 IF + OR 的分别，并各写出一个例子。"}, {"q": "解释 =VLOOKUP(B2, $G$13:$H$16, 2, TRUE) 中四个参数的意思。"}, {"q": "写出把 B2:B10 中低于 60 分的成绩标示成红色的步骤，并说明如何删除这个格式。"}]};window.CH=8;</script><script src="assets/videos.js"></script><script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch5 Excel 公式 · Excel 基础与应用</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><span class="x">X</span>Excel 基础与应用</a><nav class="nav"><a href="index.html" class="">首页</a><a href="index.html#chapters" class="on">课程章节</a><a href="downloads.html" class="">讲义下载</a><a href="teacher.html" class=" t">老师专区</a></nav></div></header>
+<div class="tabs"><div class="in"><a href="ch1.html" class="">Ch1 认识 Microsoft Excel</a><a href="ch2.html" class="">Ch2 单元格基础</a><a href="ch3.html" class="">Ch3 行与列</a><a href="ch4.html" class="">Ch4 工作表标签</a><a href="ch5.html" class="on">Ch5 Excel 公式</a><a href="ch6.html" class="">Ch6 插入图表</a><a href="ch7.html" class="">Ch7 页首页尾与页面设置</a><a href="ch8.html" class="">Ch8 常用函数</a></div></div>
+<section class="chhead" style="--c:#E67E22"><div class="in">
+<div class="k">CHAPTER 5</div><h1>Excel 公式</h1><div class="en">Excel Formula</div>
+<div class="btns"><a class="btn" href="pdf/ch5.pdf" download>⬇ 下载 PDF 讲义</a><a class="btn o" href="#video">▶ 看视频</a><a class="btn o" href="#quiz">✎ 做练习</a></div>
+</div></section>
+<div class="layout" style="--c:#E67E22"><nav class="toc"><b>本章目录</b><a href="#s1">5.1 什么是公式（Formula）？</a><a href="#s2">5.2 设定公式：加减乘除</a><a href="#s3">5.3 复制公式与填充柄</a><a href="#s4">5.4 相对参照与绝对参照</a><a href="#s5">5.5 Excel 连结（Link）</a><a href="#s6">5.6 运算符优先顺序</a><a href="#s7">5.7 常见错误值</a><a class="big" href="#video">▶ 视频教学</a><a class="big" href="#quiz">✎ 课后练习</a><a class="big" href="#summary">★ 本章小结</a></nav>
+<main class="main">
+<div class="goals"><h2>🎯 学习目标</h2><ol><li>以 = 开头建立加减乘除公式</li><li>运用填充柄复制公式</li><li>分辨相对参照、绝对参照与混合参照</li><li>理解运算优先顺序及常见错误值</li></ol></div>
+<article class="doc"><h2 id="s1">5.1 什么是公式（Formula）？</h2>
+<p>公式是让 Excel 帮我们<b>计算或处理数据</b>的指令。</p>
+<ul>
+<li>公式<b>一定要以等号 <code>=</code> 开头</b>，否则 Excel 只会把它当成文字。</li>
+<li>公式的<b>计算结果</b>显示在单元格中，<b>计算过程</b>（公式本身）显示在编辑栏（Formula Bar）。</li>
+<li>公式最好使用<b>单元格地址</b>（如 <code>=A2+B2</code>）而不是直接写数字（如 <code>=22+10</code>）。这样当数据改变时，结果会<b>自动更新</b>。</li>
+</ul>
+<h3>算术运算符</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>运算</th><th>符号</th><th>例子</th><th>结果</th></tr>
+<tr><td>加 Add</td><td><code>+</code></td><td><code>=22+10</code></td><td>32</td></tr>
+<tr><td>减 Subtract</td><td><code>-</code></td><td><code>=22-10</code></td><td>12</td></tr>
+<tr><td>乘 Multiply</td><td><code>*</code>（星号，不是 ×）</td><td><code>=22*10</code></td><td>220</td></tr>
+<tr><td>除 Divide</td><td><code>/</code>（斜线，不是 ÷）</td><td><code>=22/10</code></td><td>2.2</td></tr>
+<tr><td>次方 Exponent</td><td><code>^</code></td><td><code>=2^3</code></td><td>8</td></tr>
+<tr><td>百分比</td><td><code>%</code></td><td><code>=200*10%</code></td><td>20</td></tr>
+</table></div>
+
+<h2 id="s2">5.2 设定公式：加减乘除</h2>
+<p>先输入以下数据：</p>
+<figure><img src="img/ch5/image11.png" alt="练习数据" style="width:60%" loading="lazy"><figcaption>练习数据</figcaption></figure>
+<h3>加法（+）</h3>
+<ol class="steps">
+<li>选取 <b>C2</b> 单元格，输入 <code>=</code>。</li>
+<li>用鼠标点选 <b>A2</b>（Excel 会自动填入 A2，并以彩色框标示）。</li>
+<li>输入 <code>+</code>。</li>
+<li>用鼠标点选 <b>B2</b>。</li>
+<li>按 <kbd>Enter</kbd>，C2 显示结果 <b>32</b>，编辑栏显示 <code>=A2+B2</code>。</li>
+</ol>
+<figure><img src="img/ch5/image24.png" alt="C2 =A2+B2 → 32" style="width:55%" loading="lazy"><figcaption>C2 =A2+B2 → 32</figcaption></figure>
+<h3>减法（−）、乘法（×）、除法（÷）</h3>
+<p>步骤与加法相同，只是更换运算符：</p>
+<div class="tblw"><table class="tbl">
+<tr><th>单元格</th><th>公式</th><th>结果</th></tr>
+<tr><td>D2 Subtract</td><td><code>=A2-B2</code></td><td>12</td></tr>
+<tr><td>E2 Multiply</td><td><code>=A2*B2</code></td><td>220</td></tr>
+<tr><td>F2 Divide</td><td><code>=A2/B2</code></td><td>2.2</td></tr>
+</table></div>
+<div class="figrow"><figure><img src="img/ch5/image18.png" alt="D2 =A2-B2" loading="lazy"><figcaption>D2 =A2-B2</figcaption></figure><figure><img src="img/ch5/image14.png" alt="E2 =A2*B2" loading="lazy"><figcaption>E2 =A2*B2</figcaption></figure></div>
+<figure><img src="img/ch5/image23.png" alt="F2 =A2/B2" style="width:70%" loading="lazy"><figcaption>F2 =A2/B2</figcaption></figure>
+<div class="tip">输入公式时不必一定用鼠标点选，也可以直接打字：<code>=a2+b2</code>（小写也可以，Excel 会自动转成大写）。</div>
+
+<h2 id="s3">5.3 复制公式与填充柄</h2>
+<p>不需要一题一题输入公式！写好第一个公式后，拖拉<b>填充柄（Fill Handle）</b>向下复制即可：</p>
+<div class="xlw"><table class="xl"><caption><b>fx</b>=A2+B2</caption><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="">Number 1</td><td class="">Number 2</td><td class="">Add</td><td class="">Subtract</td><td class="">Multiply</td><td class="">Divide</td></tr><tr><th>2</th><td class="num">22</td><td class="num">10</td><td class="num">32</td><td class="num">12</td><td class="num">220</td><td class="num">2.2</td></tr><tr><th>3</th><td class="num">33</td><td class="num">20</td><td class="num">53</td><td class="num">13</td><td class="num">660</td><td class="num">1.65</td></tr><tr><th>4</th><td class="num">44</td><td class="num">30</td><td class="num">74</td><td class="num">14</td><td class="num">1320</td><td class="num">1.466667</td></tr></table></div>
+<p>复制到 C3 时，公式会自动变成 <code>=A3+B3</code>；复制到 C4 时变成 <code>=A4+B4</code>。这就是<b>相对参照</b>。</p>
+<div class="tip">按 <kbd>Ctrl</kbd> + <kbd>`</kbd>（Esc 下方的键）可以在“显示结果”和“显示公式”之间切换，方便检查。</div>
+
+<h2 id="s4">5.4 相对参照与绝对参照</h2>
+<h3>相对参照（Relative Reference）</h3>
+<ul>
+<li>写法：<code>A1</code>（没有 $ 符号）。</li>
+<li>复制公式时，单元格地址会<b>跟着位置自动改变</b>。</li>
+<li>向下复制一行，行号 +1；向右复制一列，列字母 +1。</li>
+</ul>
+<figure><img src="img/ch5/image16.png" alt="相对参照：=A2+B2、=A3+B3、=A4+B4" style="width:90%" loading="lazy"><figcaption>相对参照：=A2+B2、=A3+B3、=A4+B4</figcaption></figure>
+<h3>绝对参照（Absolute Reference）</h3>
+<ul>
+<li>写法：<code>$A$1</code>（列和行前面都加 $）。</li>
+<li>把某个单元格或范围<b>锁定</b>，复制公式时<b>不会改变</b>。</li>
+<li>在编辑公式时，把光标放在地址上按 <kbd>F4</kbd>，即可加上 $ 符号（例如 <code>$A$1</code>、<code>$D$6:$F$10</code>）。</li>
+</ul>
+<figure><img src="img/ch5/image17.png" alt="绝对参照：=$A$2+$B$2 复制后不会改变" style="width:90%" loading="lazy"><figcaption>绝对参照：=$A$2+$B$2 复制后不会改变</figcaption></figure>
+<h3>混合参照（Mixed Reference）〔延伸〕</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>写法</th><th>名称</th><th>复制时</th></tr>
+<tr><td><code>A1</code></td><td>相对参照</td><td>列和行都会变</td></tr>
+<tr><td><code>$A$1</code></td><td>绝对参照</td><td>列和行都不变</td></tr>
+<tr><td><code>A$1</code></td><td>混合参照（锁行）</td><td>列会变，行不变</td></tr>
+<tr><td><code>$A1</code></td><td>混合参照（锁列）</td><td>列不变，行会变</td></tr>
+</table></div>
+<p>连续按 <kbd>F4</kbd> 会依次循环：<code>$A$1</code> → <code>A$1</code> → <code>$A1</code> → <code>A1</code>。</p>
+<h3>什么时候要用绝对参照？—— 实例</h3>
+<p>计算每位学生分数占总分的百分比，总分在 B6：</p>
+<div class="xlw"><table class="xl"><caption><b>fx</b>=B2/$B$6</caption><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td class="">Student</td><td class="">Score</td><td class="">Percent</td></tr><tr><th>2</th><td class="">Alvin</td><td class="num">88</td><td class="num">31.4%</td></tr><tr><th>3</th><td class="">Bosco</td><td class="num">75</td><td class="num">26.8%</td></tr><tr><th>4</th><td class="">Carrie</td><td class="num">90</td><td class="num">32.1%</td></tr><tr><th>5</th><td class="">Dino</td><td class="num">27</td><td class="num">9.6%</td></tr><tr><th>6</th><td class="">Total</td><td class="num">280</td><td class=""></td></tr></table></div>
+<p>C2 输入 <code>=B2/$B$6</code> 再往下复制。如果写成 <code>=B2/B6</code>，复制到 C3 会变成 <code>=B3/B7</code>，B7 是空的，结果出现 <code>#DIV/0!</code> 错误。</p>
+
+<h2 id="s5">5.5 Excel 连结（Link）</h2>
+<p>把一个单元格与另一个位置（同一工作表、另一个工作表或另一个文件）<b>连接</b>起来，来源数据改变时，连结的单元格会<b>自动更新</b>。</p>
+<div class="tblw"><table class="tbl">
+<tr><th>方法</th><th>操作</th><th>例子</th></tr>
+<tr><td>自行输入连结</td><td>在单元格输入 <code>=</code>，再点选来源单元格（可切换到其他工作表点选），按 Enter</td><td><code>=A2</code>、<code>=Sheet2!B5</code>、<code>='1月'!C10</code></td></tr>
+<tr><td>Copy + Paste Special</td><td>复制来源单元格 → 到目标单元格按右键 → Paste Special → <b>Paste Link</b></td><td>Excel 自动产生 <code>=Sheet1!$A$2</code></td></tr>
+</table></div>
+<div class="note">参照其他工作表的写法是 <code>工作表名称!单元格</code>。工作表名称有空格或中文时，要用单引号括起来，例如 <code>='Sales Jan'!B2</code>。</div>
+<div class="tip"><b>超连结（Hyperlink）</b>是另一种“连结”：Insert → Link（<kbd>Ctrl</kbd> + <kbd>K</kbd>），点击后可跳到网页、文件或工作表的某个位置。</div>
+
+<h2 id="s6">5.6 运算符优先顺序</h2>
+<p>一个公式里有多个运算符时，Excel 按以下顺序计算（1 最先）；<b>同一级</b>则由左至右计算。<b>括号 ( ) 的优先级最高</b>，可以强制改变计算顺序。</p>
+<div class="tblw"><table class="tbl">
+<tr><th>顺序</th><th>运算符</th><th>名称</th><th>例子</th></tr>
+<tr><td>1</td><td><code>:</code></td><td>冒号（范围）</td><td><code>A1:B10</code></td></tr>
+<tr><td>2</td><td>（空格）</td><td>交集</td><td><code>A1:B10 B5:D5</code></td></tr>
+<tr><td>3</td><td><code>,</code></td><td>逗号（联合）</td><td><code>SUM(A1:A10,C1:C10)</code></td></tr>
+<tr><td>4</td><td><code>-</code></td><td>负号</td><td><code>-1</code></td></tr>
+<tr><td>5</td><td><code>%</code></td><td>百分比</td><td><code>100%</code></td></tr>
+<tr><td>6</td><td><code>^</code></td><td>次方</td><td><code>A1^2</code></td></tr>
+<tr><td>7</td><td><code>*</code> <code>/</code></td><td>乘、除</td><td><code>A1*B1</code>、<code>A1/B1</code></td></tr>
+<tr><td>8</td><td><code>+</code> <code>-</code></td><td>加、减</td><td><code>A1+B1</code>、<code>A1-B1</code></td></tr>
+<tr><td>9</td><td><code>&amp;</code></td><td>文本连接</td><td><code>A1&amp;" "&amp;B1</code></td></tr>
+<tr><td>10</td><td><code>= &lt; &gt; &lt;= &gt;= &lt;&gt;</code></td><td>比较运算符</td><td><code>A1&gt;100</code>、<code>A1&lt;&gt;B1</code></td></tr>
+</table></div>
+<h3>算一算</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>公式</th><th>计算过程</th><th>结果</th></tr>
+<tr><td><code>=2+3*4</code></td><td>先乘：3×4=12，再加：2+12</td><td>14</td></tr>
+<tr><td><code>=(2+3)*4</code></td><td>先算括号：5，再乘 4</td><td>20</td></tr>
+<tr><td><code>=10-4/2</code></td><td>先除：4÷2=2，再减</td><td>8</td></tr>
+<tr><td><code>=2*3^2</code></td><td>先次方：3²=9，再乘</td><td>18</td></tr>
+<tr><td><code>=(80+90+70)/3</code></td><td>先加总 240，再除以 3（平均分）</td><td>80</td></tr>
+</table></div>
+<div class="warn">计算平均分时，<code>=80+90+70/3</code> 是<b>错误</b>的！它只会把 70 除以 3，结果是 193.33。一定要加括号：<code>=(80+90+70)/3</code>。</div>
+
+<h2 id="s7">5.7 常见错误值</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>错误</th><th>含义</th><th>常见原因</th><th>解决方法</th></tr>
+<tr><td><code>#DIV/0!</code></td><td>除以零</td><td>分母为 0 或空白单元格</td><td>检查分母，或用绝对参照</td></tr>
+<tr><td><code>#N/A</code></td><td>找不到值</td><td>VLOOKUP 等查找函数找不到对应数据</td><td>检查查找值是否存在</td></tr>
+<tr><td><code>#NAME?</code></td><td>名称错误</td><td>函数名称打错（如 =SUMM）、文字没有加双引号</td><td>检查拼写与引号</td></tr>
+<tr><td><code>#NULL!</code></td><td>空交集</td><td>两个范围之间用了空格，但没有交集</td><td>改用逗号或冒号</td></tr>
+<tr><td><code>#NUM!</code></td><td>数字错误</td><td>数字太大或无效（如负数开平方根）</td><td>检查计算的数值</td></tr>
+<tr><td><code>#REF!</code></td><td>参照无效</td><td>公式参照的单元格已被删除</td><td>复原（Ctrl+Z）或重写公式</td></tr>
+<tr><td><code>#VALUE!</code></td><td>值的类型错误</td><td>拿文字来做数学运算，如 =A1+"abc"</td><td>检查单元格是否为数字</td></tr>
+<tr><td><code>#SPILL!</code></td><td>溢出错误</td><td>新版动态数组公式的结果区域被其他内容挡住</td><td>清空下方 / 右方单元格</td></tr>
+<tr><td><code>#####</code></td><td>不是错误</td><td>列宽不足，无法显示整个数字或日期</td><td>加宽该列</td></tr>
+</table></div>
+</article>
+<section class="panel" id="video"><h2>▶ 视频教学</h2><div id="vbox" data-ch="5"></div></section>
+<section class="panel" id="quiz"><h2>✎ 课后练习</h2>
+<p>第一部分：选择题（10 题），选好答案后按“提交批改”。第二部分：问答题（5 题），答案会暂存在本机浏览器，可复制交给老师。</p>
+<div id="qbox"></div></section>
+<section class="panel" id="summary"><h2>★ 本章小结</h2><ul class="sumlist"><li>公式以 = 开头，运算符 + - * / ^</li><li>复制公式时相对参照（A1）会改变，绝对参照（$A$1）不变</li><li>F4 加上 $ 符号</li><li>括号最优先；先乘除后加减</li><li>常见错误：#DIV/0!、#NAME?、#REF!、#VALUE!、#N/A</li></ul></section>
+<div class="pn"><a href="ch4.html"><small>← 上一章</small>Ch4 工作表标签</a><a class="nx" href="ch6.html"><small>下一章 →</small>Ch6 插入图表</a></div>
+</main></div>
+<footer><div class="in">《Microsoft Excel 基础与应用》课程网站 · 讲义、视频与练习供课堂学习使用 · 外部 YouTube 视频版权归原作者所有</div></footer>
+<script>window.QUIZ={"mcq": [{"q": "Excel 公式必须以哪个符号开头？", "o": ["@", "#", "+", "="], "a": 3, "e": "所有公式都必须以 = 开头。"}, {"q": "Excel 中乘法使用的符号是？", "o": ["x", "^", "×", "*"], "a": 3, "e": "乘法用星号 *，除法用斜线 /，次方用 ^。"}, {"q": "=2+3*4 的结果是？", "o": ["20", "14", "24", "9"], "a": 1, "e": "先乘后加：3×4=12，再加 2 = 14。"}, {"q": "=(2+3)*4 的结果是？", "o": ["24", "9", "14", "20"], "a": 3, "e": "括号优先：5×4 = 20。"}, {"q": "把 C2 的公式 =A2+B2 往下复制到 C3，C3 的公式会变成？", "o": ["=A2+B2", "=$A$2+$B$2", "=B2+C2", "=A3+B3"], "a": 3, "e": "相对参照会随位置改变，行号 +1。"}, {"q": "下列哪一个是绝对参照？", "o": ["$A$1", "A1", "$A1", "A$1"], "a": 0, "e": "$A$1 锁定列和行，复制时不会改变。"}, {"q": "编辑公式时，加上 $ 符号的快捷键是？", "o": ["F11", "F2", "F9", "F4"], "a": 3, "e": "F4 可在 $A$1 → A$1 → $A1 → A1 间循环。"}, {"q": "参照 Sheet2 工作表 B5 单元格的正确写法是？", "o": ["=Sheet2!B5", "=Sheet2:B5", "=B5!Sheet2", "=Sheet2.B5"], "a": 0, "e": "写法是 工作表名称!单元格。"}, {"q": "公式出现 #DIV/0! 错误，最可能的原因是？", "o": ["参照的单元格被删除", "除数是 0 或空白", "列宽不足", "函数名称打错"], "a": 1, "e": "#DIV/0! 表示除以零。"}, {"q": "公式出现 #REF! 错误，表示？", "o": ["值的类型错误", "找不到值", "参照的单元格无效（已被删除）", "名称错误"], "a": 2, "e": "#REF! 是参照无效，常因删除了公式用到的单元格。"}], "sa": [{"q": "说明相对参照与绝对参照的分别，并各举一个例子。"}, {"q": "同学用 =80+90+70/3 计算三科平均分，结果不正确。请解释原因并写出正确公式。"}, {"q": "写出在 C2 建立加法公式 =A2+B2 的步骤（使用鼠标点选）。"}, {"q": "写出两种把 Sheet1 的 A2 连结到 Sheet2 的方法。"}, {"q": "解释以下错误值的意思：#NAME?、#VALUE!、#####。"}]};window.CH=5;</script><script src="assets/videos.js"></script><script src="assets/app.js"></script>
+</body></html>

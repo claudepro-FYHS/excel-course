@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch2 单元格基础 · Excel 基础与应用</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><span class="x">X</span>Excel 基础与应用</a><nav class="nav"><a href="index.html" class="">首页</a><a href="index.html#chapters" class="on">课程章节</a><a href="downloads.html" class="">讲义下载</a><a href="teacher.html" class=" t">老师专区</a></nav></div></header>
+<div class="tabs"><div class="in"><a href="ch1.html" class="">Ch1 认识 Microsoft Excel</a><a href="ch2.html" class="on">Ch2 单元格基础</a><a href="ch3.html" class="">Ch3 行与列</a><a href="ch4.html" class="">Ch4 工作表标签</a><a href="ch5.html" class="">Ch5 Excel 公式</a><a href="ch6.html" class="">Ch6 插入图表</a><a href="ch7.html" class="">Ch7 页首页尾与页面设置</a><a href="ch8.html" class="">Ch8 常用函数</a></div></div>
+<section class="chhead" style="--c:#2B7CD3"><div class="in">
+<div class="k">CHAPTER 2</div><h1>单元格基础</h1><div class="en">Cells Basic</div>
+<div class="btns"><a class="btn" href="pdf/ch2.pdf" download>⬇ 下载 PDF 讲义</a><a class="btn o" href="#video">▶ 看视频</a><a class="btn o" href="#quiz">✎ 做练习</a></div>
+</div></section>
+<div class="layout" style="--c:#2B7CD3"><nav class="toc"><b>本章目录</b><a href="#s1">2.1 什么是单元格（Cell）？</a><a href="#s2">2.2 单元格地址与范围</a><a href="#s3">2.3 工作表有多大？</a><a href="#s4">2.4 活动单元格（Active Cell）</a><a href="#s5">2.5 输入数据</a><a href="#s6">2.6 单元格可以存放什么内容？</a><a href="#s7">2.7 单元格的基本操作</a><a href="#s8">2.8 单元格的基本格式（Cell Formatting）</a><a href="#s9">2.9 自动填充（Auto Fill）</a><a class="big" href="#video">▶ 视频教学</a><a class="big" href="#quiz">✎ 课后练习</a><a class="big" href="#summary">★ 本章小结</a></nav>
+<main class="main">
+<div class="goals"><h2>🎯 学习目标</h2><ol><li>正确读写单元格地址与范围</li><li>输入、编辑、清除和删除单元格内容</li><li>分辨文本、数值、日期、公式等数据类型</li><li>使用填充柄完成自动填充</li></ol></div>
+<article class="doc"><h2 id="s1">2.1 什么是单元格（Cell）？</h2>
+<p>单元格是 Excel 工作表里的一个长方形格子，是<b>存储和处理数据的最小单位</b>。可以把工作表想象成一张大表格：</p>
+<ul>
+<li><b>行（Row）</b>：横向排列，用<b>数字</b>表示，如第 1 行、第 2 行。</li>
+<li><b>列（Column）</b>：纵向排列，用<b>英文字母</b>表示，如 A、B、C……Z、AA、AB……</li>
+<li>行和列交叉的地方，就是一个<b>单元格</b>。</li>
+</ul>
+
+<h2 id="s2">2.2 单元格地址与范围</h2>
+<p>每个单元格都有唯一的<b>地址（Cell Reference）</b>，写法是<b>“列字母 + 行数字”</b>。</p>
+<div class="xlw"><table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>2</th><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>3</th><td class=""></td><td class="sel">B3</td><td class=""></td></tr><tr><th>4</th><td class=""></td><td class=""></td><td class=""></td></tr></table></div>
+<ul>
+<li><code>B3</code> = 第 B 列、第 3 行的单元格。</li>
+<li><code>A1</code> 是工作表左上角的第一个单元格，也是打开新工作表时默认选中的单元格。</li>
+<li>多个相连的单元格称为<b>范围（Range）</b>，用冒号 <code>:</code> 连接起点和终点：<code>A1:B6</code> 表示从 A1 到 B6 的长方形区域，共 2 列 × 6 行 = 12 个单元格。</li>
+<li>整列可写成 <code>A:A</code>，整行可写成 <code>3:3</code>。</li>
+</ul>
+<div class="warn">地址一定是<b>字母在前、数字在后</b>。写成 <code>3B</code> 是错误的。</div>
+
+<h2 id="s3">2.3 工作表有多大？</h2>
+<ul>
+<li>一个工作表共有 <b>1,048,576 行</b> 和 <b>16,384 列</b>（最后一列是 <b>XFD</b>）。</li>
+<li>最后一个单元格的地址是 <code>XFD1048576</code>。</li>
+<li>在空白工作表中按 <kbd>Ctrl</kbd> + <kbd>↓</kbd> 可快速跳到最后一行；按 <kbd>Ctrl</kbd> + <kbd>→</kbd> 可跳到最后一列。</li>
+<li>跳转后，留意<b>名称框（Name Box）</b>会显示当前单元格的完整地址。按 <kbd>Ctrl</kbd> + <kbd>Home</kbd> 回到 A1。</li>
+</ul>
+<div class="tip">在名称框里直接输入地址（如 <code>H200</code>）再按 Enter，就能立刻跳到该单元格。</div>
+
+<h2 id="s4">2.4 活动单元格（Active Cell）</h2>
+<ul>
+<li>当前被选中的单元格，边框会以<b>粗线</b>显示。</li>
+<li>它的地址显示在名称框中，内容显示在编辑栏中。</li>
+<li>你输入的任何内容（数据、公式）都会进入活动单元格。</li>
+<li>选取一个范围时，范围中颜色较白的那一格就是活动单元格。</li>
+</ul>
+
+<h2 id="s5">2.5 输入数据</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>按键</th><th>输入后的效果</th></tr>
+<tr><td><kbd>Enter</kbd></td><td>确认输入，并移到<b>下方</b>单元格</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>确认输入，并移到<b>上方</b>单元格</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>确认输入，并移到<b>右边</b>单元格</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>确认输入，并移到<b>左边</b>单元格</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>取消正在输入的内容</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>把同一内容一次输入到所有已选取的单元格</td></tr>
+</table></div>
+
+<h2 id="s6">2.6 单元格可以存放什么内容？</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>类型</th><th>例子</th><th>默认对齐</th><th>说明</th></tr>
+<tr><td>文本（Text）</td><td>Alvin、班级、A01</td><td>靠左</td><td>字母、中文、符号，不能直接计算</td></tr>
+<tr><td>数值（Number）</td><td>88、3.5、RM 120、75%</td><td>靠右</td><td>可以计算</td></tr>
+<tr><td>日期 / 时间</td><td>1/12/2026、8:30</td><td>靠右</td><td>Excel 把它们当成“数值”处理，所以可以相减求天数</td></tr>
+<tr><td>公式（Formula）</td><td><code>=A2+B2</code></td><td>结果靠右</td><td>以等号 <code>=</code> 开头</td></tr>
+<tr><td>函数（Function）</td><td><code>=SUM(A2:A10)</code></td><td>结果靠右</td><td>Excel 内置的公式，简化复杂计算</td></tr>
+</table></div>
+<div class="tip"><b>小技巧：</b>输入数字后如果它<b>靠左</b>对齐，表示 Excel 把它当成了文本，将无法正确计算。检查是否多打了空格或符号。<br>想把 <code>0123</code> 这类以 0 开头的编号保留下来，可以先输入单引号：<code>'0123</code>。</div>
+
+<h2 id="s7">2.7 单元格的基本操作</h2>
+<div class="tblw"><table class="tbl">
+<tr><th>操作</th><th>方法</th></tr>
+<tr><td>选择单个单元格</td><td>鼠标点击该单元格</td></tr>
+<tr><td>选择连续的单元格</td><td>① 鼠标拖拉；② 点击起点 → 按住 <kbd>Shift</kbd> → 点击终点</td></tr>
+<tr><td>选择不连续的单元格</td><td>按住 <kbd>Ctrl</kbd>（Mac 用 <kbd>⌘</kbd>），逐一点击</td></tr>
+<tr><td>选择整行 / 整列</td><td>点击行号 → 选整行；点击列字母 → 选整列</td></tr>
+<tr><td>选择整个工作表</td><td>点击全选按钮，或 <kbd>Ctrl</kbd> + <kbd>A</kbd></td></tr>
+<tr><td>覆盖内容</td><td>选中单元格直接输入，原内容会被取代</td></tr>
+<tr><td>修改部分内容</td><td>① 双击单元格；② 按 <kbd>F2</kbd>；③ 在编辑栏（Formula Bar）中修改</td></tr>
+<tr><td>清除内容</td><td>按 <kbd>Delete</kbd>；或 Home → Clear → Clear Contents</td></tr>
+<tr><td>删除单元格</td><td>Home → Delete → Delete Cells；或右键 → Delete（周围单元格会移动补位）</td></tr>
+<tr><td>复制与粘贴</td><td><kbd>Ctrl</kbd> + <kbd>C</kbd> → 选目标 → <kbd>Ctrl</kbd> + <kbd>V</kbd></td></tr>
+<tr><td>剪切（移动）</td><td><kbd>Ctrl</kbd> + <kbd>X</kbd> → 选目标 → <kbd>Ctrl</kbd> + <kbd>V</kbd></td></tr>
+<tr><td>拖动移动</td><td>鼠标移到单元格<b>边框</b>，光标变成四向箭头 ✥ 时拖动</td></tr>
+</table></div>
+<h3>Clear（清除）与 Delete（删除）的分别</h3>
+<div class="tblw"><table class="tbl">
+<tr><th></th><th>Clear 清除</th><th>Delete 删除</th></tr>
+<tr><td>单元格本身</td><td>保留，只是变空</td><td>整个单元格被移除</td></tr>
+<tr><td>周围单元格</td><td>不移动</td><td>会向左或向上移动补位</td></tr>
+<tr><td>选项</td><td>Clear All / Formats / Contents / Comments / Hyperlinks</td><td>Shift cells left / up、Entire row / column</td></tr>
+</table></div>
+<div class="note"><b>Clear 的选项：</b>Clear All（全部清除）、Clear Formats（只清除格式）、Clear Contents（只清除内容，保留格式）、Clear Comments and Notes（清除批注）。按 <kbd>Delete</kbd> 键等于 Clear Contents。</div>
+
+<h2 id="s8">2.8 单元格的基本格式（Cell Formatting）</h2>
+<ul>
+<li><b>字体（Font）</b>：字体、字号、颜色、加粗、倾斜、下划线。</li>
+<li><b>对齐（Alignment）</b>：左、中、右、顶端、居中、底端对齐，合并单元格、自动换行。</li>
+<li><b>边框（Border）</b>：为单元格加上框线（打印时网格线默认不会印出，需要边框才会有线）。</li>
+<li><b>填充色（Fill）</b>：设置背景颜色或图案。</li>
+<li><b>数字格式（Number Format）</b>：决定数值的显示方式，如货币、百分比、日期、小数位数。</li>
+</ul>
+<p>这些功能都在 <b>Home</b> 选项卡中，详细设定会在第 3 章“Format Cells”中学习。</p>
+<div class="tip"><b>格式刷（Format Painter）</b>🖌：选中有格式的单元格 → 点 Format Painter → 再点目标单元格，就能复制格式。双击格式刷可连续使用多次，按 <kbd>Esc</kbd> 结束。</div>
+
+<h2 id="s9">2.9 自动填充（Auto Fill）</h2>
+<p>自动填充可以快速<b>复制数据</b>或<b>延续数据的规律</b>，避免重复输入。它通过拖拉<b>填充柄（Fill Handle）</b>完成——填充柄就是选中单元格右下角的小方块。</p>
+<figure><img src="img/ch2/image2.png" alt="选取 1、2 两个单元格后拖拉填充柄" style="width:40%" loading="lazy"><figcaption>选取 1、2 两个单元格后拖拉填充柄</figcaption></figure>
+<h3>操作步骤</h3>
+<ol class="steps">
+<li>在单元格中输入起始值。</li>
+<li>把鼠标移到该单元格<b>右下角</b>，光标会变成黑色细十字形 <b>+</b>。</li>
+<li>按住鼠标左键，向下、向上、向左或向右拖动。</li>
+<li>放开鼠标，完成自动填充。</li>
+<li>（可选）点击出现的 <b>Auto Fill Options</b> 小图标，选择 Copy Cells（复制）、Fill Series（填充序列）或 Fill Formatting Only（只填充格式）。</li>
+</ol>
+<div class="tip">如果左边一列已有连续数据，<b>双击</b>填充柄可以自动往下填满到数据的最后一行。</div>
+<h3>哪些内容只需输入一个？哪些需要输入两个？</h3>
+<div class="tblw"><table class="tbl">
+<tr><th>内容</th><th>需输入</th><th>例子 → 填充结果</th></tr>
+<tr><td>星期</td><td>1 个</td><td>Monday → Tuesday, Wednesday…；Mon → Tue, Wed…</td></tr>
+<tr><td>月份</td><td>1 个</td><td>Jan → Feb, Mar…；January → February…</td></tr>
+<tr><td>文字 + 数字（数字在后）</td><td>1 个</td><td>A1 → A2, A3…；A01 → A02…；1 B → 2 B…</td></tr>
+<tr><td>序数</td><td>1 个</td><td>1st → 2nd, 3rd…</td></tr>
+<tr><td>纯数字（递增 1）</td><td>2 个</td><td>1, 2 → 3, 4, 5…</td></tr>
+<tr><td>纯数字（其他规律）</td><td>2 个</td><td>5, 10 → 15, 20, 25…；10, 8 → 6, 4…</td></tr>
+</table></div>
+<figure><img src="img/ch2/image3.png" alt="各种自动填充的结果" style="width:100%" loading="lazy"><figcaption>各种自动填充的结果</figcaption></figure>
+<div class="note">只输入一个纯数字再拖拉，Excel 会<b>复制</b>同一个数字；若想递增，可在拖拉时按住 <kbd>Ctrl</kbd>，或使用 Auto Fill Options → Fill Series。</div>
+<h3>哪些内容不会自动产生序列？</h3>
+<ul>
+<li>单独的英文字母，如 A、B、C（只会被复制）。</li>
+<li>一般文字，如颜色名称 Red、Blue（只会被复制）。</li>
+<li>数字在前、文字在后且中间没有空格的内容，如 <code>1Class</code>（只会被复制）。</li>
+</ul>
+<div class="tip">想做 A、B、C… 的序列？可以先手动输入几个，或利用“自定义序列（File → Options → Advanced → Edit Custom Lists）”。</div>
+</article>
+<section class="panel" id="video"><h2>▶ 视频教学</h2><div id="vbox" data-ch="2"></div></section>
+<section class="panel" id="quiz"><h2>✎ 课后练习</h2>
+<p>第一部分：选择题（10 题），选好答案后按“提交批改”。第二部分：问答题（5 题），答案会暂存在本机浏览器，可复制交给老师。</p>
+<div id="qbox"></div></section>
+<section class="panel" id="summary"><h2>★ 本章小结</h2><ul class="sumlist"><li>地址 = 列字母 + 行数字，如 B3；范围用冒号，如 A1:B6</li><li>工作表共 1,048,576 行 × 16,384 列（A–XFD）</li><li>文本默认靠左，数值默认靠右</li><li>Clear 清除内容，Delete 删除单元格</li><li>Auto Fill：星期/月份输入 1 个，纯数字输入 2 个</li></ul></section>
+<div class="pn"><a href="ch1.html"><small>← 上一章</small>Ch1 认识 Microsoft Excel</a><a class="nx" href="ch3.html"><small>下一章 →</small>Ch3 行与列</a></div>
+</main></div>
+<footer><div class="in">《Microsoft Excel 基础与应用》课程网站 · 讲义、视频与练习供课堂学习使用 · 外部 YouTube 视频版权归原作者所有</div></footer>
+<script>window.QUIZ={"mcq": [{"q": "单元格地址 C5 表示？", "o": ["第 5 张工作表的 C 格", "第 C 列、第 5 行", "C 到 5 的范围", "第 C 行、第 5 列"], "a": 1, "e": "地址的写法是“列字母 + 行数字”，C5 是 C 列第 5 行。"}, {"q": "范围 A1:B6 共包含多少个单元格？", "o": ["8", "7", "6", "12"], "a": 3, "e": "2 列（A、B）× 6 行 = 12 个单元格。"}, {"q": "Excel 工作表最后一列的列标是？", "o": ["XFD", "AAA", "ZZ", "IV"], "a": 0, "e": "新版 Excel 共 16,384 列，最后一列是 XFD。"}, {"q": "在单元格输入数字后按 Tab 键，活动单元格会移到哪里？", "o": ["右边", "上方", "左边", "下方"], "a": 0, "e": "Tab 确认并向右移；Enter 确认并向下移。"}, {"q": "默认情况下，输入的文本会如何对齐？", "o": ["靠右", "居中", "分散对齐", "靠左"], "a": 3, "e": "文本默认靠左，数值默认靠右。"}, {"q": "要选取多个不连续的单元格，应按住哪个键再逐一点击？", "o": ["Tab", "Alt", "Shift", "Ctrl"], "a": 3, "e": "Ctrl + 点击选不连续的单元格；Shift + 点击选连续范围。"}, {"q": "按键盘上的 Delete 键等于哪一个操作？", "o": ["Delete Cells", "Clear Formats", "Clear All", "Clear Contents"], "a": 3, "e": "Delete 键只清除内容，保留单元格和格式。"}, {"q": "输入 1 和 2 两个数字并选取后拖拉填充柄，结果会是？", "o": ["2, 4, 6, 8…", "1, 2, 2, 2…", "1, 2, 3, 4…", "1, 2, 1, 2…"], "a": 2, "e": "选取两个数字后，Excel 会依照差距（+1）延续数列。"}, {"q": "下列哪一个内容只输入一个就能用 Auto Fill 产生序列？", "o": ["Red", "1Class", "A", "Monday"], "a": 3, "e": "星期、月份、文字+数字（数字在后）可以产生序列；Red、A、1Class 只会被复制。"}, {"q": "想进入单元格的编辑模式修改部分内容，可以按哪个功能键？", "o": ["F2", "F12", "F4", "F1"], "a": 0, "e": "F2 进入编辑模式；也可以双击单元格或在编辑栏修改。"}], "sa": [{"q": "说明 Clear（清除）和 Delete（删除）单元格的分别。"}, {"q": "写出使用填充柄（Fill Handle）进行自动填充的步骤。"}, {"q": "列出单元格可以存放的五种内容类型，并说明文本与数值的默认对齐方式。"}, {"q": "什么是活动单元格（Active Cell）？如何辨认它？"}, {"q": "同学输入学号 0123 后，单元格只显示 123。请解释原因并提出两种解决方法。"}]};window.CH=2;</script><script src="assets/videos.js"></script><script src="assets/app.js"></script>
+</body></html>
