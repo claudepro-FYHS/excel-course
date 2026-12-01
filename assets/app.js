@@ -17,7 +17,7 @@ if (vbox && window.VIDEOS) {
   }
   const yts = (v.youtube || []);
   if (yts.length) {
-    h += `<h3 style="margin:22px 0 4px">推荐 YouTube 视频</h3><div class="vlist">` + yts.map(y => {
+    h += `<h3 style="margin:${h ? 22 : 0}px 0 4px">推荐 YouTube 视频教学</h3><div class="vlist">` + yts.map(y => {
       const src = y.list ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(y.list)}` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.id)}`;
       return `<div class="yt"><div class="video"><iframe src="${src}" title="${esc(y.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p>${esc(y.title)}</p></div>`;
     }).join('') + `</div>`;

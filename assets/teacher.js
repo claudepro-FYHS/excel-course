@@ -29,7 +29,7 @@ function render(d) {
       <button class="btn dl" data-f="ppt${c.n}.enc" data-name="Excel-Ch${c.n}-${esc(c.en).replace(/[^A-Za-z0-9]+/g,'-')}.pptx" data-type="application/vnd.openxmlformats-officedocument.presentationml.presentation">⬇ PowerPoint（${c.slides} 页）</button>
       <a class="btn o" href="ch${c.n}.html">学生页面</a>
       <a class="btn o" href="pdf/ch${c.n}.pdf" download>学生 PDF</a>
-      <a class="btn o" href="video/ch${c.n}.mp4" download>下载本章视频</a>
+      
     </div>
     <details><summary>选择题答案（10 题）</summary>
       <div class="key">${c.mcq.map((q,i)=>`<span>${i+1}. <b>${q.a}</b></span>`).join('')}</div>
@@ -53,7 +53,7 @@ function render(d) {
   <ol><li>把自己录制的视频上传到 YouTube（可设为“不公开 Unlisted”）。</li>
   <li>复制视频网址中 <code>v=</code> 后面的 11 位代码，例如 <code>wg3R5LdQ56k</code>。</li>
   <li>打开网站文件 <code>assets/videos.js</code>，在对应章节的 <code>youtube</code> 清单加入 <code>{id:"代码", title:"标题"}</code>，存档后重新上传即可。</li>
-  <li>也可以把 mp4 文件放进 <code>video/</code> 资料夹，并修改 <code>local</code> 的文件名。</li></ol></div>`;
+  <li>也可以把自己录的 mp4 放进 <code>video/</code> 资料夹，并在该章加上 <code>local: "video/文件名.mp4"</code>。</li></ol></div>`;
   t.querySelectorAll('.dl').forEach(b => b.addEventListener('click', async () => {
     const m = $('#msg'); m.textContent = '正在解密并下载……';
     try { save(await TCrypto.fetchDecrypt('teacher/' + b.dataset.f, PW), b.dataset.name, b.dataset.type); m.textContent = '下载完成：' + b.dataset.name; }
