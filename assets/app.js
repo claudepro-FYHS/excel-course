@@ -7,6 +7,13 @@ const store = {
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 
+/* ---------- keep the current chapter visible in the chapter bar ---------- */
+const curTab = document.querySelector('.tabs a.on');
+if (curTab && curTab.parentElement.scrollWidth > curTab.parentElement.clientWidth) {
+  const bar = document.querySelector('.tabs');
+  bar.scrollLeft = curTab.offsetLeft - (bar.clientWidth - curTab.offsetWidth) / 2;
+}
+
 /* ---------- mobile chapter navigator ---------- */
 const toc = $('.toc');
 if (toc) {

@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="index.html"><span class="x">X</span>Excel 基础与应用</a><nav class="nav"><a href="index.html" class="">首页</a><a href="index.html#chapters" class="">课程章节</a><a href="practice.html" class="on">练习专区</a><a href="downloads.html" class="on">讲义下载</a><a href="teacher.html" class=" t">老师专区</a></nav></div></header>
-<div class="tabs"><div class="in"><a href="ch1.html" class="">Ch1 认识 Microsoft Excel</a><a href="ch2.html" class="">Ch2 单元格基础</a><a href="ch3.html" class="">Ch3 行与列</a><a href="ch4.html" class="">Ch4 工作表标签</a><a href="ch5.html" class="">Ch5 Excel 公式</a><a href="ch6.html" class="">Ch6 插入图表</a><a href="ch7.html" class="">Ch7 页首页尾与页面设置</a><a href="ch8.html" class="">Ch8 常用函数</a></div></div>
+<div class="tabs" aria-label="课程章节"><div class="in"><span class="tl">课程章节</span><a href="ch1.html" class=""><span class="cn">Ch1</span>认识 Microsoft Excel</a><a href="ch2.html" class=""><span class="cn">Ch2</span>单元格基础</a><a href="ch3.html" class=""><span class="cn">Ch3</span>行与列</a><a href="ch4.html" class=""><span class="cn">Ch4</span>工作表标签</a><a href="ch5.html" class=""><span class="cn">Ch5</span>Excel 公式</a><a href="ch6.html" class=""><span class="cn">Ch6</span>插入图表</a><a href="ch7.html" class=""><span class="cn">Ch7</span>页首页尾与页面设置</a><a href="ch8.html" class=""><span class="cn">Ch8</span>常用函数</a></div></div>
 <section class="hero"><div class="in"><div>
 <h1>🏅 练习专区</h1>
-<p class="lead">8 个章节的选择题和填充题都在这里。两个章节一组，共 4 组练习，再加一份全新题目的总练习。用学校帐号登入作答，分数会记录给老师，还能赢取徽章！</p>
+<p class="lead">8 个章节的选择题和填充题都在这里。两个章节一组，共 4 组练习，再加一份全新题目的总练习。学生要从老师在 Google Classroom 发布的链接进入作答，分数会记录给老师，还能赢取徽章！</p>
 <div class="btns" id="go"></div>
 </div>
 <div class="sheet" aria-label="徽章">
@@ -33,8 +33,8 @@
 </table></div>
 <h2 class="sec">规则</h2>
 <ul class="doc" style="padding-left:22px">
-<li>用学校 Google 帐号（<b>@foonyew.edu.my</b>）登入，第一次使用时填写姓名、班级和座号。</li>
-<li>每组练习<b>最多作答 2 次</b>，以<b>最高分</b>计算；每次选择题的选项都会重新打乱。</li>
+<li><b>学生：</b>到 Google Classroom 打开老师发布的「Excel 练习专区」作业，点击里面的链接，用学校帐号（<b>@foonyew.edu.my</b>）登入作答。第一次使用时填写姓名和座号。</li><li>每次发布的链接都不同，只有拿到链接的班级可以作答；老师关闭链接后就不能再作答。</li>
+<li>每份练习<b>最多作答 2 次</b>，以<b>最高分</b>计算；每次选择题的选项都会重新打乱。</li>
 <li>第 1 次交卷后只显示每题对错；第 2 次交卷后才公布正确答案和参考答案。</li>
 <li>填充题：在每个空格的下拉选单中选出正确答案，按答对的格数计分（例如 3 格答对 2 格，得该题 2/3 的分数）。</li>
 <li>每组最高分达 60 分得铜徽章、80 分得银徽章、100 分得金徽章。<b>每个金徽章额外加 1 分</b>（作业或测验分），最多加 5 分。</li>
@@ -42,6 +42,6 @@
 <div class="tip">建议先读完该章讲义（可以下载 PDF），再来作答。</div>
 </main>
 <footer><div class="in">《Microsoft Excel 基础与应用》课程网站 · 讲义、视频与练习供课堂学习使用 · 外部 YouTube 视频版权归原作者所有</div></footer>
-<script src="assets/practice.js"></script><script>{const g=document.getElementById("go");const u=window.PRACTICE_URL;g.innerHTML=u?`<a class="btn am" href="${u.replace(/"/g,"&quot;")}" target="_blank" rel="noopener">用学校帐号登入，开始练习 →</a>`:`<span class="btn" style="background:#b7c2bb;cursor:default">练习专区即将开放</span>`;}</script>
+<script src="assets/practice.js"></script><script>{const g=document.getElementById("go");const u=window.PRACTICE_URL;g.innerHTML=u?`<span class="btn" style="background:#fff;color:var(--g2);border:2px solid var(--g);cursor:default">学生请从 Classroom 的作业链接进入</span><a class="btn am" href="${u.replace(/"/g,"&quot;")}" target="_blank" rel="noopener">老师后台（发布练习、下载成绩）→</a>`:`<span class="btn" style="background:#b7c2bb;cursor:default">练习专区即将开放</span>`;}</script>
 
 </body></html>
